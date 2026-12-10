@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Yuan, what shall we eat?</title>
+    <link rel="stylesheet" href="style.css?v=9">
+</head>
+
+<body>
+
+<div id="screen">
+
+    <!-- TOP MENU BAR -->
+
+    <header class="menu-bar">
+
+        <button class="logo" data-menu="yuan">袁</button>
+
+        <button data-menu="file">File</button>
+        <button data-menu="edit">Edit</button>
+        <button data-menu="search">Search</button>
+        <button data-menu="archive">Archive</button>
+        <button data-menu="menu">Menu</button>
+        <button data-menu="help">Help</button>
+
+    </header>
+
+    <div id="dropdown" class="dropdown hidden"></div>
+
+    <!-- UPPER DOCUMENT -->
+
+    <div class="document-title">
+        Yuan, what shall we eat?
+    </div>
+
+    <section class="document">
+
+        <div id="chat" class="chat"></div>
+
+        <div class="scrollbar">
+
+            <button id="scroll-up" class="scroll-arrow">
+                ▲
+            </button>
+
+            <div id="scroll-track" class="scroll-track">
+                <div id="scroll-thumb"></div>
+            </div>
+
+            <button id="scroll-down" class="scroll-arrow">
+                ▼
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- LOWER WINDOW TITLE -->
+
+    <div class="tool-title">
+
+        <span class="small-square"></span>
+
+        <span id="tool-name">
+            Consultation
+        </span>
+
+    </div>
+
+    <!-- LOWER CONTROL PANEL -->
+
+    <section class="control-panel">
+
+        <!-- LEFT: INPUT AND SUGGESTIONS -->
+
+        <div class="reply-panel">
+
+            <div class="reply-row">
+
+                <label for="reply">Reply:</label>
+
+                <input
+                    id="reply"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+            </div>
+
+            <div class="suggestion-area">
+
+                <div id="shortcuts"
+                     class="shortcuts">
+                </div>
+
+                <div id="suggestions"
+                     class="suggestions">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MIDDLE: ACTION BUTTONS -->
+
+        <div class="action-panel">
+
+            <button id="send"
+                    class="mac-button default-button">
+                Send
+            </button>
+
+            <button id="ask"
+                    class="mac-button">
+                Ask Yuan
+            </button>
+
+            <button id="back"
+                    class="mac-button">
+                Back
+            </button>
+
+            <button id="skip"
+                    class="mac-button">
+                Skip
+            </button>
+
+            <button id="restart"
+                    class="mac-button">
+                Restart
+            </button>
+
+        </div>
+
+        <!-- RIGHT: STATUS AND INFORMATION -->
+
+        <div class="status-panel">
+
+            <div class="status-heading">
+
+                
+
+                Meal Profile
+
+            </div>
+
+            <div class="horizontal-line"></div>
+
+            <div id="status">
+                Status: In consultation
+            </div>
+
+            <div class="progress-row">
+
+                <span>0%</span>
+
+                <div class="progress-track">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <span>100%</span>
+
+            </div>
+
+            <div id="profile"></div>
+
+            <div class="version">v12</div>
+
+        </div>
+
+    </section>
+
+    <!-- DIALOG WINDOW -->
+
+    <div id="modal" class="modal hidden">
+
+        <div class="modal-window">
+
+            <div id="modal-title"
+                 class="tool-title">
+                Information
+            </div>
+
+            <div id="modal-content"
+                 class="modal-content">
+            </div>
+
+            <button id="close-modal"
+                    class="mac-button default-button">
+                OK
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js?v=9"></script>
+
+</body>
+</html>
