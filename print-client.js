@@ -1,0 +1,7 @@
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,setPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getDatabase,ref,push,onValue} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+const app=initializeApp({apiKey:'AIzaSyCMSwb4-RoiBnuNtSDMQ6eCIGEz7fnyRjI',authDomain:'yuan-print-server.firebaseapp.com',databaseURL:'https://yuan-print-server-default-rtdb.firebaseio.com',projectId:'yuan-print-server',appId:'1:404801519180:web:7de94de28757a85735bee9'}); const auth=getAuth(app),db=getDatabase(app);
+await setPersistence(auth,browserSessionPersistence); await auth.authStateReady();
+export async function login(){if(auth.currentUser?.email==='ipad@yuan-print.example')return;const pw=prompt('Staff setup: iPad device password');if(!pw)throw Error('Sign-in cancelled');await signInWithEmailAndPassword(auth,'ipad@yuan-print.example',pw);}
+export async function submit(canvas,notify){await login();const job=await push(ref(db,'printJobs'),{kind:'menu',status:'pending',createdAt:Date.now(),image:canvas.toDataURL('image/png')});notify('Waiting for printer…');return new Promise((resolve,reject)=>{let off;off=onValue(job,s=>{const j=s.val();if(j?.status==='printing')notify('Printing…');if(j?.status==='sent'||j?.status==='error'){off?.();j.status==='sent'?resolve():reject(Error(j.error||'Printer error'));}},e=>{off?.();reject(e);});});}
